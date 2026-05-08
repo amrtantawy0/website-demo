@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amr Tantawy | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      width:350px;
+      height:350px;
+      background:#3b82f680;
+      border-radius:50%;
+      top:-120px;
+      left:-100px;
+      filter:blur(120px);
+      z-index:-1;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      width:350px;
+      height:350px;
+      background:#a855f780;
+      border-radius:50%;
+      bottom:-120px;
+      right:-100px;
+      filter:blur(120px);
+      z-index:-1;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    nav{
+      position:sticky;
+      top:20px;
+      z-index:999;
+      padding-top:20px;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 30px;
+      border-radius:20px;
+      backdrop-filter:blur(15px);
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .logo{
+      font-size:1.4rem;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#60a5fa;
+    }
+
+    section{
+      padding:100px 0;
+    }
+
+    .hero{
+      min-height:90vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+
+    .glass{
+      backdrop-filter:blur(20px);
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:30px;
+      padding:50px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.35);
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:10px;
+      background:linear-gradient(to right,#60a5fa,#c084fc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero h2{
+      font-size:1.6rem;
+      font-weight:400;
+      margin-bottom:25px;
+      color:#cbd5e1;
+    }
+
+    .hero p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      color:#e2e8f0;
+    }
+
+    .buttons{
+      margin-top:30px;
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 28px;
+      border-radius:14px;
+      text-decoration:none;
+      color:white;
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.3s;
+      background:rgba(255,255,255,0.08);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:rgba(255,255,255,0.15);
+    }
+
+    .title{
+      text-align:center;
+      font-size:2.5rem;
+      margin-bottom:50px;
+    }
+
+    .grid{
+      display:grid;
+      gap:25px;
+    }
+
+    .about-grid{
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    }
+
+    .card{
+      padding:30px;
+      border-radius:25px;
+      backdrop-filter:blur(15px);
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      background:rgba(255,255,255,0.1);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#93c5fd;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:#e2e8f0;
+    }
+
+    .skills-grid{
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    }
+
+    .skill{
+      text-align:center;
+      padding:25px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px);
+      transition:0.3s;
+    }
+
+    .skill:hover{
+      transform:scale(1.05);
+      background:rgba(255,255,255,0.12);
+    }
+
+    .projects-grid{
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    }
+
+    .tags{
+      margin-top:20px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .tag{
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      font-size:0.9rem;
+    }
+
+    .contact-links{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .contact-links a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .contact-links a:hover{
+      color:#60a5fa;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#94a3b8;
+    }
+
+    .fade{
+      opacity:0;
+      transform:translateY(40px);
+      transition:1s ease;
+    }
+
+    .fade.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:2.8rem;
+      }
+
+      .navbar{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <nav>
+    <div class="navbar">
+      <div class="logo">Amr Tantawy</div>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="glass fade">
+      <h1>Amr Tantawy</h1>
+      <h2>Web Developer</h2>
+
+      <p>
+        Motivated and detail-oriented Web Developer with a passion for building responsive
+        and user-friendly web applications using modern technologies.
+      </p>
+
+      <div class="buttons">
+        <a class="btn" href="https://github.com/amrtantawy0" target="_blank">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/amr-tantawy" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://amrtantawy.dev" target="_blank">Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".fade").forEach((el)=>{
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
